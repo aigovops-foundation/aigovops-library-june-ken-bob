@@ -20,4 +20,4 @@ EXPOSE 8787
 # Keys + ledger persist on a mounted volume (see compose.yml / fly.toml); the
 # private key is never baked into the image. In prod, supply keys via a KMS /
 # secret store (BEACON_PRIVATE_KEY_PEM) and a volume for the ledger.
-CMD ["node", "src/server.js"]
+CMD ["node", "src/does-not-exist.js"]
