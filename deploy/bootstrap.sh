@@ -6,6 +6,7 @@
 #   bash deploy/bootstrap.sh              # render from 1Password, bring stack up
 #   bash deploy/bootstrap.sh --render     # only render deploy/.env, start nothing
 #   bash deploy/bootstrap.sh --dev        # use built-in dev defaults, skip 1Password
+#   bash deploy/bootstrap.sh --render --dev   # only write the dev defaults, start nothing (CI)
 #
 # Operator prerequisites (the irreversible/credentialed steps, NOT done by CI):
 #   • Docker + Docker Compose
@@ -17,7 +18,14 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMPL="$HERE/.env.1password.tmpl"
 ENV_FILE="$HERE/.env"
 COMPOSE="docker compose -f $HERE/docker-compose.yml"
-MODE="${1:-up}"
+MODE="up"; RENDER_ONLY=false
+for arg in "$@"; do
+  case "$arg" in
+    --dev) MODE="--dev" ;;
+    --render) RENDER_ONLY=true ;;
+    *) echo "error: unknown option '$arg' (use --render and/or --dev)" >&2; exit 2 ;;
+  esac
+done
 
 render_secrets() {
   if [ "$MODE" = "--dev" ]; then
@@ -39,7 +47,7 @@ DEV
 }
 
 render_secrets
-if [ "$MODE" = "--render" ]; then echo "[bootstrap] rendered $ENV_FILE — nothing started."; exit 0; fi
+if [ "$RENDER_ONLY" = true ]; then echo "[bootstrap] rendered $ENV_FILE — nothing started."; exit 0; fi
 
 command -v docker >/dev/null 2>&1 || { echo "error: docker not found." >&2; exit 1; }
 
