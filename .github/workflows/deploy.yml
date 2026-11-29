@@ -4,8 +4,10 @@ name: deploy-validate
 # 1Password service-account token — those are operator-provided secrets, never in
 # the repo. CI only proves the stack is well-formed.
 on:
+  # Both lists name this file, so a pull request that edits only the workflow is
+  # validated before it merges, not on the push after (aigovops-foundation/aigovops#57).
   push: { paths: [ "deploy/**", "Dockerfile", ".github/workflows/deploy.yml" ] }
-  pull_request: { paths: [ "deploy/**", "Dockerfile" ] }
+  pull_request: { paths: [ "deploy/**", "Dockerfile", ".github/workflows/deploy.yml" ] }
   workflow_dispatch: {}
 
 # Least privilege, declared (policies/autonomy.yaml). Validation only — nothing is deployed
