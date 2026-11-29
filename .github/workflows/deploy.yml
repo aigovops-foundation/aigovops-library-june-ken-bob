@@ -20,7 +20,8 @@ jobs:
       - name: Lint bootstrap.sh
         run: bash -n deploy/bootstrap.sh
       - name: Render a dev .env (no secrets)
-        run: bash deploy/bootstrap.sh --render --dev || cp /dev/null deploy/.env && bash deploy/bootstrap.sh --dev >/dev/null 2>&1 || true
+        # Render only: starting the dev stack here would hold port 8787 for the smoke check.
+        run: bash deploy/bootstrap.sh --render --dev
       - name: Validate docker-compose
         run: |
           cd deploy
@@ -45,7 +46,7 @@ jobs:
           changed=true   # workflow_dispatch / first push: build anyway
           if [ -n "$base" ]; then
             git fetch -q --depth=1 origin "$base"
-            git diff --name-only "$base" HEAD | grep -qx "Dockerfile" || changed=false
+            git diff --name-only "$base" HEAD | grep -qxE "Dockerfile|\.github/workflows/deploy\.yml" || changed=false
           fi
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
       # Build only: the image is never pushed and needs no secrets. A real pass
