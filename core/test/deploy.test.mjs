@@ -46,3 +46,12 @@ test('bootstrap.sh renders from 1Password and health-checks; README documents th
   assert.match(sh, /\/readyz/);
   assert.match(read('deploy/README.md'), /OP_SERVICE_ACCOUNT_TOKEN/);
 });
+
+test('deploy-validate renders the dev .env without starting the stack (port 8787 stays free for the smoke check)', () => {
+  const wf = read('.github/workflows/deploy.yml');
+  const step = wf.match(/- name: Render a dev \.env[^\n]*\n((?:\s{8}.*\n)+?)\s{6}- name:/);
+  assert.ok(step, 'render step present');
+  assert.match(step[1], /bootstrap\.sh --render --dev\s*$/m);
+  assert.doesNotMatch(step[1], /bootstrap\.sh --dev/, 'render step must not bring the stack up');
+  assert.match(wf, /-p 8787:8787 aigovops-library:ci/);
+});
