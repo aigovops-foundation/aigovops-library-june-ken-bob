@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-29T13:10:55.984Z",
+  "generatedAt": "2026-11-30T13:11:03.564Z",
   "estate": {
     "properties": 8,
     "reporting": 7,
-    "healthy": 7,
-    "red": 0,
-    "greenPages": 396,
-    "redPages": 0,
+    "healthy": 6,
+    "red": 1,
+    "greenPages": 392,
+    "redPages": 4,
     "dead": 0,
-    "broken": 0,
+    "broken": 4,
     "consoleErrorPages": 0,
-    "score": 100
+    "score": 99
   },
   "sites": [
     {
@@ -18,7 +18,7 @@
       "base": "https://www.aigovops-foundation.com",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-29T13:03:50.689Z",
+      "ranAt": "2026-11-30T13:03:57.553Z",
       "summary": {
         "pages": 79,
         "greenPages": 79,
@@ -26,7 +26,7 @@
         "ok": 1423,
         "dead": 0,
         "broken": 0,
-        "external": 449,
+        "external": 450,
         "delegated": 7,
         "consoleErrorPages": 0,
         "healthy": true
@@ -682,7 +682,7 @@
       "base": "https://community.aigovops-foundation.com/library/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-29T13:05:28.155Z",
+      "ranAt": "2026-11-30T13:05:35.758Z",
       "summary": {
         "pages": 70,
         "greenPages": 70,
@@ -690,7 +690,7 @@
         "ok": 1306,
         "dead": 0,
         "broken": 0,
-        "external": 888,
+        "external": 890,
         "delegated": 5,
         "consoleErrorPages": 0,
         "healthy": true
@@ -1265,21 +1265,53 @@
       "name": "Beacon",
       "base": "https://aigovops-foundation.github.io/aigovops-beacon/",
       "gated": false,
-      "status": "green",
-      "ranAt": "2026-11-29T13:07:14.978Z",
+      "status": "red",
+      "ranAt": "2026-11-30T13:07:22.058Z",
       "summary": {
         "pages": 78,
-        "greenPages": 78,
-        "redPages": 0,
-        "ok": 4156,
+        "greenPages": 74,
+        "redPages": 4,
+        "ok": 4152,
         "dead": 0,
-        "broken": 0,
+        "broken": 4,
         "external": 1650,
         "delegated": 0,
         "consoleErrorPages": 0,
-        "healthy": true
+        "healthy": false
       },
       "pageHealth": [
+        {
+          "path": "/aigovops-ncw-ai-camp/checklist.html",
+          "dead": 0,
+          "broken": 1,
+          "jsErrors": 0,
+          "status": "red",
+          "loadError": null
+        },
+        {
+          "path": "/aigovops-ncw-ai-camp/es/checklist.html",
+          "dead": 0,
+          "broken": 1,
+          "jsErrors": 0,
+          "status": "red",
+          "loadError": null
+        },
+        {
+          "path": "/aigovops-ncw-ai-camp/es/workshop.html",
+          "dead": 0,
+          "broken": 1,
+          "jsErrors": 0,
+          "status": "red",
+          "loadError": null
+        },
+        {
+          "path": "/aigovops-ncw-ai-camp/workshop.html",
+          "dead": 0,
+          "broken": 1,
+          "jsErrors": 0,
+          "status": "red",
+          "loadError": null
+        },
         {
           "path": "/aigovops-beacon/",
           "dead": 0,
@@ -1417,14 +1449,6 @@
           "loadError": null
         },
         {
-          "path": "/aigovops-ncw-ai-camp/checklist.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
           "path": "/aigovops-ncw-ai-camp/community-resources.html",
           "dead": 0,
           "broken": 0,
@@ -1449,23 +1473,7 @@
           "loadError": null
         },
         {
-          "path": "/aigovops-ncw-ai-camp/es/checklist.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
           "path": "/aigovops-ncw-ai-camp/es/community-resources.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/aigovops-ncw-ai-camp/es/workshop.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -1881,14 +1889,6 @@
           "loadError": null
         },
         {
-          "path": "/aigovops-ncw-ai-camp/workshop.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
           "path": "/umbrella-govops/",
           "dead": 0,
           "broken": 0,
@@ -1906,7 +1906,32 @@
         }
       ],
       "dead": [],
-      "broken": [],
+      "broken": [
+        {
+          "page": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/workshop.html",
+          "text": "🛡️ The HARMS worksheet Blank and reusable — score the next AI use the same way.",
+          "href": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/downloads/harms-worksheet.pdf",
+          "reason": "internal link → HTTP 503"
+        },
+        {
+          "page": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/checklist.html",
+          "text": "🛡️ The HARMS worksheet Blank and reusable: who's affected, worst case, defense,",
+          "href": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/downloads/harms-worksheet.pdf",
+          "reason": "internal link → HTTP 503"
+        },
+        {
+          "page": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/es/workshop.html",
+          "text": "🛡️ La hoja de trabajo HARMS En blanco y reutilizable: evalúe el próximo uso de ",
+          "href": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/downloads/harms-worksheet.pdf",
+          "reason": "internal link → HTTP 503"
+        },
+        {
+          "page": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/es/checklist.html",
+          "text": "🛡️ La hoja de trabajo HARMS En blanco y reutilizable: a quién afecta, el peor c",
+          "href": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/downloads/harms-worksheet.pdf",
+          "reason": "internal link → HTTP 503"
+        }
+      ],
       "consoleErrors": []
     },
     {
@@ -1914,7 +1939,7 @@
       "base": "https://aigovops-foundation.github.io/umbrella-govops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-29T13:08:56.476Z",
+      "ranAt": "2026-11-30T13:09:03.340Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -2562,7 +2587,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-lantern/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-29T13:09:11.871Z",
+      "ranAt": "2026-11-30T13:09:19.089Z",
       "summary": {
         "pages": 11,
         "greenPages": 11,
@@ -2674,7 +2699,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-29T13:10:52.504Z",
+      "ranAt": "2026-11-30T13:11:00.136Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -3322,7 +3347,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-29T13:10:55.971Z",
+      "ranAt": "2026-11-30T13:11:03.550Z",
       "summary": {
         "pages": 2,
         "greenPages": 2,
@@ -3362,6 +3387,6 @@
     "provider": "graph",
     "status": "ok",
     "detail": "app authenticates; sends as bob.rapp@aigovops.community",
-    "checkedAt": "2026-11-29T13:10:56.355Z"
+    "checkedAt": "2026-11-30T13:11:03.808Z"
   }
 }
