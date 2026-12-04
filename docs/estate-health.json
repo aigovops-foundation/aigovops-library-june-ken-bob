@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T13:13:05.549Z",
+  "generatedAt": "2026-12-04T13:11:32.241Z",
   "estate": {
     "properties": 8,
     "reporting": 7,
@@ -18,7 +18,7 @@
       "base": "https://www.aigovops-foundation.com",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-03T13:05:56.925Z",
+      "ranAt": "2026-12-04T13:04:30.747Z",
       "summary": {
         "pages": 80,
         "greenPages": 80,
@@ -690,7 +690,7 @@
       "base": "https://community.aigovops-foundation.com/library/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-03T13:07:37.555Z",
+      "ranAt": "2026-12-04T13:06:07.676Z",
       "summary": {
         "pages": 70,
         "greenPages": 70,
@@ -1274,7 +1274,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-beacon/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-03T13:09:26.680Z",
+      "ranAt": "2026-12-04T13:07:53.028Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -1922,7 +1922,7 @@
       "base": "https://aigovops-foundation.github.io/umbrella-govops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-03T13:11:06.675Z",
+      "ranAt": "2026-12-04T13:09:33.071Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -2570,7 +2570,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-lantern/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-03T13:11:21.657Z",
+      "ranAt": "2026-12-04T13:09:48.177Z",
       "summary": {
         "pages": 11,
         "greenPages": 11,
@@ -2682,7 +2682,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-03T13:13:01.874Z",
+      "ranAt": "2026-12-04T13:11:29.114Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -3330,7 +3330,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-03T13:13:05.541Z",
+      "ranAt": "2026-12-04T13:11:32.233Z",
       "summary": {
         "pages": 2,
         "greenPages": 2,
@@ -3370,6 +3370,6 @@
     "provider": "graph",
     "status": "ok",
     "detail": "app authenticates; sends as bob.rapp@aigovops.community",
-    "checkedAt": "2026-12-03T13:13:05.934Z"
+    "checkedAt": "2026-12-04T13:11:32.452Z"
   }
 }
