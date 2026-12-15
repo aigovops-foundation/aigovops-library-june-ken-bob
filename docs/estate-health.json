@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-14T13:12:05.114Z",
+  "generatedAt": "2026-12-15T13:12:28.973Z",
   "estate": {
     "properties": 8,
     "reporting": 7,
-    "healthy": 7,
-    "red": 0,
-    "greenPages": 397,
-    "redPages": 0,
+    "healthy": 6,
+    "red": 1,
+    "greenPages": 396,
+    "redPages": 1,
     "dead": 0,
-    "broken": 0,
+    "broken": 1,
     "consoleErrorPages": 0,
     "score": 100
   },
@@ -17,21 +17,29 @@
       "name": "Foundation site",
       "base": "https://www.aigovops-foundation.com",
       "gated": false,
-      "status": "green",
-      "ranAt": "2026-12-14T13:04:52.612Z",
+      "status": "red",
+      "ranAt": "2026-12-15T13:04:51.602Z",
       "summary": {
         "pages": 80,
-        "greenPages": 80,
-        "redPages": 0,
-        "ok": 1681,
+        "greenPages": 79,
+        "redPages": 1,
+        "ok": 1682,
         "dead": 0,
-        "broken": 0,
-        "external": 420,
+        "broken": 1,
+        "external": 421,
         "delegated": 7,
         "consoleErrorPages": 0,
-        "healthy": true
+        "healthy": false
       },
       "pageHealth": [
+        {
+          "path": "/cases.html",
+          "dead": 0,
+          "broken": 1,
+          "jsErrors": 0,
+          "status": "red",
+          "loadError": null
+        },
         {
           "path": "/",
           "dead": 0,
@@ -186,14 +194,6 @@
         },
         {
           "path": "/blog/what-is-aigovops.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/cases.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -674,7 +674,14 @@
         }
       ],
       "dead": [],
-      "broken": [],
+      "broken": [
+        {
+          "page": "https://www.aigovops-foundation.com/cases.html",
+          "text": "VH-099: Common Sense Media — AI Companion Risk Assessment (2025)",
+          "href": "https://www.aigovops-foundation.com/cases/vh-099.html",
+          "reason": "internal link → HTTP 503"
+        }
+      ],
       "consoleErrors": []
     },
     {
@@ -690,15 +697,15 @@
       "base": "https://community.aigovops-foundation.com/library/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-14T13:06:38.383Z",
+      "ranAt": "2026-12-15T13:06:44.703Z",
       "summary": {
         "pages": 70,
         "greenPages": 70,
         "redPages": 0,
-        "ok": 1308,
+        "ok": 1309,
         "dead": 0,
         "broken": 0,
-        "external": 888,
+        "external": 890,
         "delegated": 5,
         "consoleErrorPages": 0,
         "healthy": true
@@ -1274,7 +1281,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-beacon/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-14T13:08:25.659Z",
+      "ranAt": "2026-12-15T13:08:45.242Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -1922,7 +1929,7 @@
       "base": "https://aigovops-foundation.github.io/umbrella-govops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-14T13:10:05.385Z",
+      "ranAt": "2026-12-15T13:10:29.748Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -2570,7 +2577,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-lantern/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-14T13:10:20.346Z",
+      "ranAt": "2026-12-15T13:10:45.598Z",
       "summary": {
         "pages": 11,
         "greenPages": 11,
@@ -2682,7 +2689,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-14T13:12:01.812Z",
+      "ranAt": "2026-12-15T13:12:25.614Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -3330,7 +3337,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-14T13:12:05.107Z",
+      "ranAt": "2026-12-15T13:12:28.965Z",
       "summary": {
         "pages": 2,
         "greenPages": 2,
@@ -3370,6 +3377,6 @@
     "provider": "graph",
     "status": "ok",
     "detail": "app authenticates; sends as bob.rapp@aigovops.community",
-    "checkedAt": "2026-12-14T13:12:05.330Z"
+    "checkedAt": "2026-12-15T13:12:29.341Z"
   }
 }
