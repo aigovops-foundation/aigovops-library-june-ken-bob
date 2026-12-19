@@ -23,7 +23,7 @@ every push, in the `site-checks` job.
 ## What problem this solves
 
 The irreversibility boundary was prose. Prose is what everyone means to follow and nobody can
-check. `policies/autonomy.yaml` is the same rule as data — three classes, twenty-eight
+check. `policies/autonomy.yaml` is the same rule as data — three classes, thirty-three
 classified actions, every workflow declared, nine prohibited patterns — so CI enforces it
 instead of us remembering it.
 
@@ -53,6 +53,35 @@ should stop and ask. The checker enforces that.
 
 The classes map onto the markers already used in `plan/MILESTONES.md`: Green = `[auto]`,
 Yellow = `[auto]` ending in a PR, Red = `[gate]`.
+
+---
+
+## Default yes, and what starts itself
+
+Yellow has one softer form, in force since the simple front door (M15): **default yes after the
+veto window.** A yellow proposal on the `default_yes` list ships 24 hours after its checks went
+green unless Bob or Ken says no, and every auto-yes emits a receipt. Site copy and the
+Foundation's own newsletter run this way.
+
+Two kinds of merge join that list (proposed 2026-11-28; in force once both founders have
+approved the change):
+
+- **A small fix from a queue worker**, for a ticket triage rated lite: checks green, the
+  automated review finished with nothing open, at most 150 changed lines, and nothing under
+  `policies/`, `.github/` or `deploy/`.
+- **A minor or patch dependency update** from the dependency bot, checks green. Majors stay a
+  founder's click, and so does any bump of a GitHub Action.
+
+In both, the daily estate sweep does the merge, never the agent that wrote the change, and a
+hold label, HOLD in the title, a change request or closing the pull request is the no. Every
+other merge stays `merge-a-pull-request`: a founder or steward decides it by hand.
+
+One green action is added beside them: **a small ticket an agent filed starts itself.** Triage
+adds the start label when it rates such a ticket lite, at most five a day, and never for a
+ticket that names money, mail, access, DNS, keys or deleting anything. What it sets off is a
+pull request, which is still a human decision.
+
+Nothing here touches a red action. If one of these ever needs one, the job is wrong.
 
 ---
 

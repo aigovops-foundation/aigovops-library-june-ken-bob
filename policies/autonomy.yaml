@@ -76,6 +76,9 @@ default_yes:
   actions:
     - publish-newsletter-as-the-foundation
     - change-site-copy
+    # Proposed 2026-11-28, in force only once merged with Ken's approval (see the two rows below).
+    - merge-a-small-agent-fix
+    - merge-a-minor-dependency-update
 
 # ── The action taxonomy — what falls where, and why ───────────────────────────────
 actions:
@@ -108,6 +111,12 @@ actions:
   - id: register-a-free-member
     class: green
     why: "Free registration only: email-verified, abuse-screened, revocable, receipt-emitting. Roles, paid tiers and private-room access stay red under accept-a-member-or-grant-access."
+  # Proposed 2026-11-28 (Bob: make the work queue as automatic as the rules allow). In force only
+  # once this change is merged with Ken's approval. Engine: the estate queue's triage step.
+  - id: start-a-small-agent-filed-ticket
+    class: green
+    why: "A start label is an edit to an issue, and what it sets off is a pull request a human still decides. Taking the label off undoes it."
+    bounded_by: "only a ticket an agent filed that triage rates lite; at most five a day across the estate; never a ticket that names money, mail, access, DNS, keys or deleting anything; each start is in the receipts ledger"
 
   # Yellow
   - id: edit-content-or-code
@@ -132,6 +141,19 @@ actions:
     class: yellow
     human: "a founder or steward"
     why: "The merge IS the human decision. An agent that merges its own PR has removed the gate it was built to serve."
+  # Proposed 2026-11-28. Two narrow kinds of merge move to default yes, the rule site copy already
+  # runs under: the human decision is the veto window, and the daily estate sweep does the merge,
+  # never the agent that wrote the change. Everything else stays merge-a-pull-request.
+  - id: merge-a-small-agent-fix
+    class: yellow
+    human: "a founder, by not saying no inside the veto window"
+    why: "A worker's pull request for a ticket triage rated lite. Small, tested, reviewed, and one revert undoes it."
+    bounded_by: "every check green on the head commit; the automated review finished with nothing open; at most 150 changed lines; nothing under policies/, .github/ or deploy/, and no key, secret or access file; a hold label, HOLD in the title, a change request or closing it is the no"
+  - id: merge-a-minor-dependency-update
+    class: yellow
+    human: "a founder, by not saying no inside the veto window"
+    why: "A minor or patch bump from the dependency bot with every check green. A major version stays a founder's click."
+    bounded_by: "package ecosystems only; a bump of a GitHub Action is never default yes, because an action runs with the repository's token (see pin-or-bump-a-dependency and supply_chain); every check green; no hold"
 
   # Red
   - id: push-to-main
