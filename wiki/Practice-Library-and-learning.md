@@ -49,7 +49,7 @@ Evidence-oriented vendor stack composer with a Beacon lens and an Umbrella lens,
 
 **Place in the practice:** Levels 300/400 · audit and policy gates.
 
-- Canonical. Retired mirror: `bobrapp/aigov-ops-open-source-vendor-rfi-rapp-johnston-june-2026`. The monorepo's `products/vendor-rfi/` is a pointer to this repository.
+- Canonical. Retired mirror: `aigovops-foundation/aigov-ops-open-source-vendor-rfi-rapp-johnston-june-2026`. The monorepo's `products/vendor-rfi/` is a pointer to this repository.
 
 ## Foundation OS
 

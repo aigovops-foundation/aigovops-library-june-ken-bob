@@ -12,7 +12,7 @@ Foundation-branded work that still lives under bobrapp. The estate review flagge
 
 ## AIGovOps Bot
 
-**Repo:** [bobrapp/ai-bob-setup-agent](https://github.com/bobrapp/ai-bob-setup-agent) · **Live:** <https://bobrapp.github.io/ai-bob-setup-agent> · **Stack:** Python
+**Repo:** [aigovops-foundation/ai-bob-setup-agent](https://github.com/aigovops-foundation/ai-bob-setup-agent) · **Live:** <https://aigovops-foundation.github.io/ai-bob-setup-agent> · **Stack:** Python
 
 Telegram bot (@aigovops_bot) on Fly.io that runs the Foundation's ops: Gmail triage, drafting posts in the Foundation voice with approve/reject, research scans, per-agent LLM cost tracking, a Cedar-style YAML policy engine and an append-only audit trail. SQLite, 83 tests.
 
@@ -22,7 +22,7 @@ Telegram bot (@aigovops_bot) on Fly.io that runs the Foundation's ops: Gmail tri
 
 ## AIUpdates
 
-**Repo:** [bobrapp/aiupdates](https://github.com/bobrapp/aiupdates) · **Stack:** React/Express
+**Repo:** [aigovops-foundation/aiupdates](https://github.com/aigovops-foundation/aiupdates) · **Stack:** React/Express
 
 'AI intelligence for practitioners, by the AiGovOps Foundation.' Monitors 1,000 sources across 11 tiers, summarizes changes with Gemini Flash, and feeds a dashboard, newsletter and immutable log. Membership tiers fund the Foundation.
 
@@ -42,7 +42,7 @@ Portable `aigovops` subagent that moves external prototypes (Replit, Lovable, Cu
 
 ## Hall of Justice League Portal v3
 
-**Repo:** [bobrapp/justice-league-v3-model-agnostic](https://github.com/bobrapp/justice-league-v3-model-agnostic) · **Stack:** Next.js (described)
+**Repo:** [aigovops-foundation/justice-league-v3-model-agnostic](https://github.com/aigovops-foundation/justice-league-v3-model-agnostic) · **Stack:** Next.js (described)
 
 Model-agnostic 'AIGovOps platform for enterprise agent swarms' where agents build agents, with Zero Trust, OWASP ASI Top-10 guardrails, human approval gates and audit logging. The repo holds only the README and LICENSE; the code is described, not committed.
 
@@ -51,7 +51,7 @@ Model-agnostic 'AIGovOps platform for enterprise agent swarms' where agents buil
 
 ## Vendor RFI (retired mirror)
 
-**Repo:** [bobrapp/aigov-ops-open-source-vendor-rfi-rapp-johnston-june-2026](https://github.com/bobrapp/aigov-ops-open-source-vendor-rfi-rapp-johnston-june-2026) · **Stack:** static HTML
+**Repo:** [aigovops-foundation/aigov-ops-open-source-vendor-rfi-rapp-johnston-june-2026](https://github.com/aigovops-foundation/aigov-ops-open-source-vendor-rfi-rapp-johnston-june-2026) · **Stack:** static HTML
 
 Old source of the Vendor RFI. Its README says it moved to `aigovops-foundation/aigovops-vendor-rfi` and is archived/read-only.
 
