@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-20T13:12:26.384Z",
+  "generatedAt": "2026-12-21T13:10:44.977Z",
   "estate": {
     "properties": 8,
     "reporting": 7,
-    "healthy": 7,
-    "red": 0,
-    "greenPages": 397,
-    "redPages": 0,
+    "healthy": 6,
+    "red": 1,
+    "greenPages": 396,
+    "redPages": 1,
     "dead": 0,
-    "broken": 0,
+    "broken": 1,
     "consoleErrorPages": 0,
     "score": 100
   },
@@ -17,21 +17,29 @@
       "name": "Foundation site",
       "base": "https://www.aigovops-foundation.com",
       "gated": false,
-      "status": "green",
-      "ranAt": "2026-12-20T13:03:59.681Z",
+      "status": "red",
+      "ranAt": "2026-12-21T13:03:40.042Z",
       "summary": {
         "pages": 80,
-        "greenPages": 80,
-        "redPages": 0,
-        "ok": 1685,
+        "greenPages": 79,
+        "redPages": 1,
+        "ok": 1684,
         "dead": 0,
-        "broken": 0,
-        "external": 419,
+        "broken": 1,
+        "external": 420,
         "delegated": 7,
         "consoleErrorPages": 0,
-        "healthy": true
+        "healthy": false
       },
       "pageHealth": [
+        {
+          "path": "/cases.html",
+          "dead": 0,
+          "broken": 1,
+          "jsErrors": 0,
+          "status": "red",
+          "loadError": null
+        },
         {
           "path": "/",
           "dead": 0,
@@ -186,14 +194,6 @@
         },
         {
           "path": "/blog/what-is-aigovops.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/cases.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -674,7 +674,14 @@
         }
       ],
       "dead": [],
-      "broken": [],
+      "broken": [
+        {
+          "page": "https://www.aigovops-foundation.com/cases.html",
+          "text": "VH-034: Madison Square Garden Entertainment (2022)",
+          "href": "https://www.aigovops-foundation.com/cases/vh-034.html",
+          "reason": "internal link → HTTP 503"
+        }
+      ],
       "consoleErrors": []
     },
     {
@@ -690,7 +697,7 @@
       "base": "https://community.aigovops-foundation.com/library/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-20T13:05:55.427Z",
+      "ranAt": "2026-12-21T13:05:17.574Z",
       "summary": {
         "pages": 70,
         "greenPages": 70,
@@ -698,7 +705,7 @@
         "ok": 1309,
         "dead": 0,
         "broken": 0,
-        "external": 886,
+        "external": 888,
         "delegated": 5,
         "consoleErrorPages": 0,
         "healthy": true
@@ -1274,7 +1281,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-beacon/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-20T13:08:06.590Z",
+      "ranAt": "2026-12-21T13:07:05.083Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -1922,7 +1929,7 @@
       "base": "https://aigovops-foundation.github.io/umbrella-govops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-20T13:10:09.063Z",
+      "ranAt": "2026-12-21T13:08:46.564Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -2570,7 +2577,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-lantern/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-20T13:10:27.057Z",
+      "ranAt": "2026-12-21T13:09:01.810Z",
       "summary": {
         "pages": 11,
         "greenPages": 11,
@@ -2682,7 +2689,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-20T13:12:22.905Z",
+      "ranAt": "2026-12-21T13:10:41.686Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -3330,7 +3337,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-20T13:12:26.372Z",
+      "ranAt": "2026-12-21T13:10:44.962Z",
       "summary": {
         "pages": 2,
         "greenPages": 2,
@@ -3370,6 +3377,6 @@
     "provider": "graph",
     "status": "ok",
     "detail": "app authenticates; sends as bob.rapp@aigovops.community",
-    "checkedAt": "2026-12-20T13:12:26.631Z"
+    "checkedAt": "2026-12-21T13:10:45.369Z"
   }
 }
