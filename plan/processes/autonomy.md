@@ -77,9 +77,13 @@ hold label, HOLD in the title, a change request or closing the pull request is t
 other merge stays `merge-a-pull-request`: a founder or steward decides it by hand.
 
 One green action is added beside them: **a small ticket an agent filed starts itself.** Triage
-adds the start label when it rates such a ticket lite, at most five a day, and never for a
+adds the start label when it rates such a ticket lite, at most two a day, and never for a
 ticket that names money, mail, access, DNS, keys or deleting anything. What it sets off is a
 pull request, which is still a human decision.
+
+**One switch stops all three.** While an issue labelled `estate-paused` is open in the hub
+(`aigovops-foundation/aigovops`), nothing merges and nothing starts by itself. None of this is
+switched on until that switch works.
 
 Nothing here touches a red action. If one of these ever needs one, the job is wrong.
 
