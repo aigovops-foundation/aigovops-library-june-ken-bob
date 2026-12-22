@@ -15,6 +15,8 @@
     { "name": "Umbrella (Pages)", "url": "https://aigovops-foundation.github.io/umbrella-govops/", "expect": [200] },
     { "name": "Lantern (Pages)", "url": "https://aigovops-foundation.github.io/aigovops-lantern/", "expect": [200] },
     { "name": "NCW AI Camp (Pages)", "url": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/", "expect": [200] },
+    { "name": "Vendor RFI (Pages)", "url": "https://aigovops-foundation.github.io/aigovops-vendor-rfi/", "expect": [200] },
+    { "name": "Glean Mastery (Pages)", "url": "https://bobrapp.github.io/Glean-Mastery/", "expect": [200] },
     { "name": "Open Source v4 (Pages)", "url": "https://aigovops-foundation.github.io/aigovops/", "expect": [200] }
   ]
 }

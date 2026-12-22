@@ -85,6 +85,19 @@ const isHtmlPath = (u) => {
   } catch { return false; }
 };
 const stripHash = (u) => { try { const x = new URL(u, ORIGIN); x.hash = ''; return x.href; } catch { return u; } };
+const RETIRED_TITLE_PHRASES = ['has moved', 'new home', 'has a new home', 'moved to', "we've moved", 'we have moved'];
+const looksRetiredHtml = (html) => {
+  if (!html) return '';
+  const head = String(html).slice(0, 4000).toLowerCase();
+  const m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(head);
+  const title = (m ? m[1] : '').trim();
+  for (const phrase of RETIRED_TITLE_PHRASES) {
+    if (title.includes(phrase)) return `title says "${title.slice(0, 60)}"`;
+  }
+  const mr = /http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"';\s]+)/i.exec(head);
+  if (mr) return `meta-refreshes to ${mr[1].slice(0, 60)}`;
+  return '';
+};
 
 // Instrumentation injected BEFORE any page script: tag every element that receives an
 // interaction listener, and record whether the document/body/window use delegation.
@@ -316,6 +329,12 @@ async function main() {
       const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       status = resp ? resp.status() : null;
       await page.waitForTimeout(1200); // let deferred scripts wire handlers
+      if (!sameOrigin(page.url())) {
+        loadError = `redirected to another origin: ${page.url()}`;
+      } else {
+        const retired = looksRetiredHtml(await page.content());
+        if (retired) loadError = `retired stub: ${retired}`;
+      }
     } catch (err) { loadError = String(err).slice(0, 200); }
     let collected = { delegation: false, elements: [] };
     if (!loadError) { try { collected = await page.evaluate(COLLECT); } catch (err) { loadError = 'collect: ' + String(err).slice(0,150); } }
@@ -376,6 +395,7 @@ async function main() {
 
   await browser.close();
 
+  const loadErrorPages = pages.filter((p) => p.loadError).length;
   const report = {
     site: SITE_NAME, base: BASE, generatedAt: new Date().toISOString(),
     summary: {
@@ -384,7 +404,8 @@ async function main() {
       redPages: pageHealth.filter(p => p.status === 'red').length,
       ok, dead, broken, external, delegated,
       consoleErrorPages: consoleErrPages,
-      healthy: dead === 0 && broken === 0 && consoleErrPages === 0,
+      loadErrorPages,
+      healthy: dead === 0 && broken === 0 && consoleErrPages === 0 && loadErrorPages === 0,
     },
     pageHealth,
     dead: deadList.filter(d => d.visible !== false), broken: brokenList,
@@ -396,13 +417,13 @@ async function main() {
   // human summary
   console.log(`\n  Interaction crawl — ${SITE_NAME} (${BASE})`);
   console.log(`  pages ${pages.length} · wired/ok ${ok} · external ${external} · delegated? ${delegated}`);
-  console.log(`  DEAD ${dead} · BROKEN ${broken} · pages with console errors ${consoleErrPages}\n`);
+  console.log(`  DEAD ${dead} · BROKEN ${broken} · pages with console errors ${consoleErrPages} · load errors ${loadErrorPages}\n`);
   for (const d of deadList.slice(0, 40)) console.log(`  ✗ DEAD   ${d.page}\n           <${d.tag}> "${d.text || d.cls}" — ${d.reason}`);
   for (const b of brokenList.slice(0, 40)) console.log(`  ✗ BROKEN ${b.page}\n           "${b.text}" → ${b.href} — ${b.reason}`);
   for (const c of report.consoleErrors.slice(0, 20)) console.log(`  ! JSERR  ${c.page}\n           ${c.errors[0]}`);
   console.log(`\n  → wrote ${OUT}`);
 
-  const failing = broken > 0 || consoleErrPages > 0 || (FAIL_ON_DEAD && dead > 0);
+  const failing = broken > 0 || consoleErrPages > 0 || loadErrorPages > 0 || (FAIL_ON_DEAD && dead > 0);
   process.exit(failing ? 1 : 0);
 }
 

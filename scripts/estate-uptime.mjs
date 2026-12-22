@@ -37,6 +37,23 @@ export function loadConfig(path = join(ROOT, "estate-uptime.json")) {
   return { attempts: 3, gap_seconds: 20, timeout_seconds: 15, ...cfg };
 }
 
+// Phrases a retired doorstep uses about itself (moved here from Omni's retired estate-truth.yml).
+// A live property should not announce on its front page that it has moved or meta-refresh elsewhere.
+const RETIRED_TITLE_PHRASES = ["has moved", "new home", "has a new home", "moved to", "we've moved", "we have moved"];
+
+export function looksRetired(html) {
+  if (!html) return "";
+  const head = String(html).slice(0, 4000).toLowerCase();
+  const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(head);
+  const titleText = (titleMatch ? titleMatch[1] : "").trim();
+  for (const phrase of RETIRED_TITLE_PHRASES) {
+    if (titleText.includes(phrase)) return `title says "${titleText.slice(0, 60)}"`;
+  }
+  const metaRefresh = /http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"';\s]+)/i.exec(head);
+  if (metaRefresh) return `meta-refreshes to ${metaRefresh[1].slice(0, 60)}`;
+  return "";
+}
+
 // One GET. Never throws: a network error is an answer ("no response"), not a crash.
 export async function probeOnce(probe, { timeoutMs, fetchImpl = fetch } = {}) {
   const ctl = new AbortController();
@@ -46,9 +63,22 @@ export async function probeOnce(probe, { timeoutMs, fetchImpl = fetch } = {}) {
     const res = await fetchImpl(probe.url, { redirect: "manual", signal: ctl.signal, headers: { "user-agent": "aigovops-estate-uptime/1 (+https://github.com/aigovops-foundation/aigovops-library-june-ken-bob)" } });
     const ms = Date.now() - started;
     if (!probe.expect.includes(res.status)) return { ok: false, status: res.status, ms, why: `HTTP ${res.status}, expected ${probe.expect.join("/")}` };
-    if (probe.must_contain) {
-      const text = await res.text();
-      if (!text.includes(probe.must_contain)) return { ok: false, status: res.status, ms, why: `HTTP ${res.status} but the page does not say "${probe.must_contain}"` };
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers?.get?.("location");
+      if (loc) {
+        const src = new URL(probe.url);
+        const dst = new URL(loc, src);
+        if (src.origin !== dst.origin) {
+          return { ok: false, status: res.status, ms, why: `HTTP ${res.status} redirects to another origin (${src.host} -> ${dst.host})` };
+        }
+      }
+      return { ok: true, status: res.status, ms };
+    }
+    const text = typeof res.text === "function" ? await res.text() : "";
+    const retired = looksRetired(text);
+    if (retired) return { ok: false, status: res.status, ms, why: `HTTP ${res.status} retired stub (${retired})` };
+    if (probe.must_contain && !text.includes(probe.must_contain)) {
+      return { ok: false, status: res.status, ms, why: `HTTP ${res.status} but the page does not say "${probe.must_contain}"` };
     }
     return { ok: true, status: res.status, ms };
   } catch (e) {
