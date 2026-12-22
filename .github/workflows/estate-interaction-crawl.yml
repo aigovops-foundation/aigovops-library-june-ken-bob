@@ -347,6 +347,12 @@ jobs:
         if: steps.crawl.outputs.estate_red == '1' || steps.digest.outputs.state == 'red'
         run: echo "::warning::Estate has red pages — see the pinned Estate Health issue and docs/estate-health.html"
 
+      - name: Ping Healthchecks (only after real work on default branch)
+        if: ${{ success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch || 'main') }}
+        env:
+          HEALTHCHECKS_PING_URL: ${{ secrets.HEALTHCHECKS_CRAWL_URL }}
+        run: node scripts/healthcheck-ping.mjs --mode crawl --report docs/estate-health.json
+
       # THE ALARM FOR A CRAWL THAT DIED. Everything above tells the founders what the crawl FOUND.
       # Nothing told them when it never ran: from 2026-10-30 to 2026-11-21 the install step
       # failed every day, before the digest existed, so no mail was owed and none was sent.
