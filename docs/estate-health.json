@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-28T13:10:42.287Z",
+  "generatedAt": "2026-12-21T13:10:44.977Z",
   "estate": {
     "properties": 8,
     "reporting": 7,
-    "healthy": 7,
-    "red": 0,
+    "healthy": 6,
+    "red": 1,
     "greenPages": 396,
-    "redPages": 0,
+    "redPages": 1,
     "dead": 0,
-    "broken": 0,
+    "broken": 1,
     "consoleErrorPages": 0,
     "score": 100
   },
@@ -17,31 +17,31 @@
       "name": "Foundation site",
       "base": "https://www.aigovops-foundation.com",
       "gated": false,
-      "status": "green",
-      "ranAt": "2026-11-28T13:03:40.777Z",
+      "status": "red",
+      "ranAt": "2026-12-21T13:03:40.042Z",
       "summary": {
-        "pages": 79,
+        "pages": 80,
         "greenPages": 79,
-        "redPages": 0,
-        "ok": 1423,
+        "redPages": 1,
+        "ok": 1684,
         "dead": 0,
-        "broken": 0,
-        "external": 448,
+        "broken": 1,
+        "external": 420,
         "delegated": 7,
         "consoleErrorPages": 0,
-        "healthy": true
+        "healthy": false
       },
       "pageHealth": [
         {
-          "path": "/",
+          "path": "/cases.html",
           "dead": 0,
-          "broken": 0,
+          "broken": 1,
           "jsErrors": 0,
-          "status": "green",
+          "status": "red",
           "loadError": null
         },
         {
-          "path": "/academy.html",
+          "path": "/",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -121,14 +121,6 @@
           "loadError": null
         },
         {
-          "path": "/blog/a-face-is-not-a-signature.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
           "path": "/blog/agentic-frontiers-retrospective.html",
           "dead": 0,
           "broken": 0,
@@ -138,14 +130,6 @@
         },
         {
           "path": "/blog/agentic-hell.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/asking-the-bot-to-check-the-bot.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -169,31 +153,7 @@
           "loadError": null
         },
         {
-          "path": "/blog/forty-five-minutes-at-knight.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
           "path": "/blog/healthcare-ai-governance-spring-2026.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/how-ai-works-level-100.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/how-ai-works-levels-100-to-500.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -225,87 +185,7 @@
           "loadError": null
         },
         {
-          "path": "/blog/not-evidence-on-its-own.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/seconds-each.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
           "path": "/blog/stop-writing-for-humans.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-algorithm-that-took-a-cabinet.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-cafe-is-open.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-chatbot-is-the-company.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-fall-2026-release.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-one-dollar-tahoe.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-premise.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-ten-minute-gate-check.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/blog/the-word-womens.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -321,95 +201,231 @@
           "loadError": null
         },
         {
+          "path": "/cases/vh-001.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-002.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-003.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-004.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-005.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-006.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-007.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-008.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-009.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-010.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-011.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-012.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-013.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-014.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-015.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-016.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-017.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-018.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-019.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-020.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-021.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-022.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-023.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-024.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-025.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-026.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-027.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
+          "path": "/cases/vh-028.html",
+          "dead": 0,
+          "broken": 0,
+          "jsErrors": 0,
+          "status": "green",
+          "loadError": null
+        },
+        {
           "path": "/community.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/delete-my-data.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/f-ai-friday.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -490,14 +506,6 @@
         },
         {
           "path": "/glossary.html",
-          "dead": 0,
-          "broken": 0,
-          "jsErrors": 0,
-          "status": "green",
-          "loadError": null
-        },
-        {
-          "path": "/index.html",
           "dead": 0,
           "broken": 0,
           "jsErrors": 0,
@@ -666,7 +674,14 @@
         }
       ],
       "dead": [],
-      "broken": [],
+      "broken": [
+        {
+          "page": "https://www.aigovops-foundation.com/cases.html",
+          "text": "VH-034: Madison Square Garden Entertainment (2022)",
+          "href": "https://www.aigovops-foundation.com/cases/vh-034.html",
+          "reason": "internal link → HTTP 503"
+        }
+      ],
       "consoleErrors": []
     },
     {
@@ -682,12 +697,12 @@
       "base": "https://community.aigovops-foundation.com/library/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-28T13:05:17.726Z",
+      "ranAt": "2026-12-21T13:05:17.574Z",
       "summary": {
         "pages": 70,
         "greenPages": 70,
         "redPages": 0,
-        "ok": 1306,
+        "ok": 1309,
         "dead": 0,
         "broken": 0,
         "external": 888,
@@ -1266,7 +1281,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-beacon/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-28T13:07:03.548Z",
+      "ranAt": "2026-12-21T13:07:05.083Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -1914,7 +1929,7 @@
       "base": "https://aigovops-foundation.github.io/umbrella-govops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-28T13:08:44.211Z",
+      "ranAt": "2026-12-21T13:08:46.564Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -2562,7 +2577,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-lantern/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-28T13:08:59.243Z",
+      "ranAt": "2026-12-21T13:09:01.810Z",
       "summary": {
         "pages": 11,
         "greenPages": 11,
@@ -2674,7 +2689,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-28T13:10:39.013Z",
+      "ranAt": "2026-12-21T13:10:41.686Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -3322,7 +3337,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-11-28T13:10:42.275Z",
+      "ranAt": "2026-12-21T13:10:44.962Z",
       "summary": {
         "pages": 2,
         "greenPages": 2,
@@ -3362,6 +3377,6 @@
     "provider": "graph",
     "status": "ok",
     "detail": "app authenticates; sends as bob.rapp@aigovops.community",
-    "checkedAt": "2026-11-28T13:10:42.652Z"
+    "checkedAt": "2026-12-21T13:10:45.369Z"
   }
 }
