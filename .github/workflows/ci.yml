@@ -80,3 +80,4 @@ jobs:
       - run: node --test test/red-to-ticket.test.mjs
       - run: node --test test/repo-move.test.mjs
       - run: node --test test/pages-rerun.test.mjs
+      - run: node --test test/static-library.test.mjs

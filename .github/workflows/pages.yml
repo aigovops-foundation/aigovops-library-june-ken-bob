@@ -19,18 +19,17 @@ jobs:
         continue-on-error: true
       - run: node scripts/test-library.mjs --dir docs   # hard gate: structure/link/SEO checks must pass before deploy
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      # MEMBERSHIP WALL (plan/processes/membership-wall.md): the public github.io mirror is
-      # retired — Pages serves only the redirect stub pointing at the member-gated Library
-      # (community.aigovops-foundation.com/library/). docs/ remains the SOURCE and is still
-      # built + tested above; the librarian agent mirrors it into the gated mount. To restore
-      # the public mirror, point path back to docs.
+      # STATIC READING PAGES (aigovops#140): publish docs/ directly so the Library's public
+      # reading pages stay up even when the community server (Omni) is down. The open-with-rules
+      # consent step is kept client-side via docs/library-rules-gate.js (same omni_rules=1
+      # cookie, nothing stored server-side); sign-in, holds and the ledger remain on the server.
       # RE-RUN SAFE (aigovops#53). Artifacts persist across attempts of the same run, so a fixed
       # name made "Re-run failed jobs" find two `github-pages` artifacts and fail. Each attempt
       # uploads and deploys its own `github-pages-<attempt>`. The artifact listing can also lag the
       # upload by a moment ("No artifacts named ... were found"), so a failed deploy is retried
       # once after a short wait; a second failure fails the job.
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with: { path: redirect-stub, name: "github-pages-${{ github.run_attempt }}" }
+        with: { path: docs, name: "github-pages-${{ github.run_attempt }}" }
       - id: deploy
         continue-on-error: true
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
