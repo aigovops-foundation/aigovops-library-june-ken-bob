@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { loadConfig, probeOnce, probeWithRetries, flips, renderTable } from "../scripts/estate-uptime.mjs";
+import { loadConfig, looksRetired, probeOnce, probeWithRetries, flips, renderTable } from "../scripts/estate-uptime.mjs";
 const require = createRequire(import.meta.url);
 
 const cfg = { attempts: 3, gap_seconds: 0, timeout_seconds: 1 };
@@ -42,6 +42,24 @@ test("a 404 is UP when the row expects it (Express with no root route is a live 
 test("a 200 that does not say the expected words is not UP (a parked page is not the service)", async () => {
   const r = await probeOnce({ name: "x", url: "https://x", expect: [200], must_contain: "AiGovOps" }, { timeoutMs: 1000, fetchImpl: ok(200, "This domain is for sale") });
   assert.equal(r.ok, false); assert.match(r.why, /does not say/);
+});
+
+test("a 200 retired stub (moved title or meta-refresh) is not UP", async () => {
+  assert.match(looksRetired("<title>The Library has moved</title>"), /has moved/);
+  assert.match(looksRetired('<meta http-equiv="refresh" content="0; url=https://other.example/">'), /meta-refreshes/);
+  assert.equal(looksRetired("<title>AiGovOps Foundation</title>"), "");
+  const r1 = await probeOnce({ name: "x", url: "https://x", expect: [200] }, { timeoutMs: 1000, fetchImpl: ok(200, "<html><head><title>The Library has moved</title></head></html>") });
+  assert.equal(r1.ok, false); assert.match(r1.why, /retired stub/);
+  const r2 = await probeOnce({ name: "x", url: "https://x", expect: [200] }, { timeoutMs: 1000, fetchImpl: ok(200, '<html><head><meta http-equiv="refresh" content="0; url=https://other.example/"></head></html>') });
+  assert.equal(r2.ok, false); assert.match(r2.why, /retired stub/);
+});
+
+test("an expected redirect stays on the same origin; a cross-origin redirect is not UP", async () => {
+  const redir = (loc) => async () => ({ status: 302, headers: new Headers({ location: loc }), text: async () => "" });
+  const same = await probeOnce({ name: "lib", url: "https://community.aigovops-foundation.com/library/", expect: [200, 302] }, { timeoutMs: 1000, fetchImpl: redir("/rules.html") });
+  assert.equal(same.ok, true);
+  const cross = await probeOnce({ name: "lib", url: "https://community.aigovops-foundation.com/library/", expect: [200, 302] }, { timeoutMs: 1000, fetchImpl: redir("https://other.example/library/") });
+  assert.equal(cross.ok, false); assert.match(cross.why, /another origin/);
 });
 
 test("a hang is 'no response', not a crash", async () => {

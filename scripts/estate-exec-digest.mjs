@@ -46,9 +46,14 @@ const data = JSON.parse(readFileSync(IN, 'utf8'));
    Fingerprint each property by its multiset of defect signatures; identical fingerprints
    are one origin wearing several hostnames. */
 
+const isDownloadPath = (p) => /\.(rego|xlsx|pptx|pdf|zip|csv)$/i.test(p.url || p.path || '');
+const realLoadErrors = (s) => (s.pageHealth || []).filter(p => p.loadError && !isDownloadPath(p));
 const sig = (e) => `${e.tag}|${(e.text || '').slice(0, 60)}|${e.reason}`;
-const fingerprint = (s) => [...(s.dead || []).map(sig), ...(s.broken || []).map(e => `B|${e.href}|${e.reason}`)]
-  .sort().join('\n');
+const fingerprint = (s) => [
+  ...(s.dead || []).map(sig),
+  ...(s.broken || []).map(e => `B|${e.href}|${e.reason}`),
+  ...realLoadErrors(s).map(p => `L|${p.path || p.url}|${p.loadError}`),
+].sort().join('\n');
 
 const reporting = (data.sites || []).filter(s => !s.gated && s.summary);
 const groups = new Map();
@@ -139,7 +144,7 @@ for (const origin of origins) {
 
   // Non-HTML assets reported as load errors: a download is not a broken page.
   const loadErrors = (s.pageHealth || []).filter(p =>
-    /load error/i.test(p.status || p.reason || '') && /\.(rego|xlsx|pptx|pdf|zip|csv)$/i.test(p.url || p.path || ''));
+    /load error/i.test(p.status || p.reason || '') && isDownloadPath(p));
   if (loadErrors.length) {
     issues.push({
       severity: 'note', where, count: loadErrors.length,
@@ -148,6 +153,21 @@ for (const origin of origins) {
       fix: 'Teach the crawler to treat non-HTML assets as downloads: check they return 200 and stop trying to render them.',
       canFix: true,
       pages: loadErrors.slice(0, 3).map(p => p.url || p.path),
+    });
+  }
+
+  // Real page load errors (e.g. retired stub or off-origin redirect) are red, not green.
+  // Emit one issue per failing page so --fingerprint (which hashes title|where) changes
+  // whenever a different page fails or recovers on the same property.
+  for (const p of realLoadErrors(s)) {
+    const target = p.path || p.url;
+    issues.push({
+      severity: 'red', where, count: 1,
+      title: `Page ${target} failed to load cleanly (${p.loadError})`,
+      plain: `${target} did not serve live content on its own origin: ${p.loadError}.`,
+      fix: 'Update the estate URL or fix the redirect so the declared property serves live content on its own origin.',
+      canFix: false,
+      pages: [p.url || p.path],
     });
   }
 }
@@ -168,8 +188,9 @@ function topPages(list, filter = () => true) {
 
 const uniqueDead = origins.reduce((n, o) => n + (o.primary.dead || []).length, 0);
 const uniqueBroken = origins.reduce((n, o) => n + (o.primary.broken || []).length, 0);
+const uniqueLoadErrors = origins.reduce((n, o) => n + realLoadErrors(o.primary).length, 0);
 const rawDead = reporting.reduce((n, s) => n + (s.dead || []).length, 0);
-const greenOrigins = origins.filter(o => !(o.primary.dead || []).length && !(o.primary.broken || []).length);
+const greenOrigins = origins.filter(o => !(o.primary.dead || []).length && !(o.primary.broken || []).length && !realLoadErrors(o.primary).length);
 const redIssues = issues.filter(i => i.severity === 'red');
 const pending = (data.sites || []).filter(s => s.gated);
 
@@ -334,8 +355,8 @@ const reds = issues.filter(i => i.severity === 'red');
 // per issue-type above, so a future type added as amber would silently reintroduce exactly the
 // "all green with 105 dead controls" mail this guard exists to stop. This compares the two
 // numbers that must agree and fails the digest loudly rather than sending a comfortable lie.
-if (!reds.length && (uniqueDead || uniqueBroken)) {
-  console.error(`digest refuses to report green: ${uniqueDead} dead + ${uniqueBroken} broken control(s) ` +
+if (!reds.length && (uniqueDead || uniqueBroken || uniqueLoadErrors)) {
+  console.error(`digest refuses to report green: ${uniqueDead} dead + ${uniqueBroken} broken control(s) + ${uniqueLoadErrors} load error(s) ` +
                 'are counted but no issue is red — a severity mapping is wrong. Fix the mapping, not this check.');
   process.exit(2);
 }

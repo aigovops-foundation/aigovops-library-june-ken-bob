@@ -76,7 +76,7 @@ jobs:
       # itself refuses to place a `risk: red` skill in a volunteer-facing plugin.
       - run: node scripts/build-plugins.mjs --check
       - run: node --test test/build-plugins.test.mjs
-      - run: node --test test/founders-digest.test.mjs
+      - run: node --test test/estate-uptime.test.mjs
       - run: node --test test/red-to-ticket.test.mjs
       - run: node --test test/repo-move.test.mjs
       - run: node --test test/pages-rerun.test.mjs
