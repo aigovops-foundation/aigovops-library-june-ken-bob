@@ -86,6 +86,31 @@ test("crawl: pages checked but zero buttons/controls checked sends no ping", asy
   assert.equal(called, 0);
 });
 
+test("crawl: stale report from an earlier run sends no ping", async () => {
+  let called = 0;
+  const fetchImpl = async () => { called += 1; return { status: 200 }; };
+  const staleReport = {
+    generatedAt: "2026-12-21T13:10:00Z",
+    sites: [{ name: "Foundation", summary: { pages: 4, ok: 12, dead: 0, broken: 0, external: 0, delegated: 0 } }],
+  };
+  const work = countCrawlWork(staleReport, { notBefore: "2026-12-22T13:00:00Z" });
+  assert.equal(work.ok, false);
+  assert.match(work.reason, /stale/i);
+  const res = await sendHeartbeat({ url: "https://hc-ping.test/secret-uuid", work, fetchImpl });
+  assert.equal(res.sent, false);
+  assert.equal(res.skipped, true);
+
+  const missingTs = countCrawlWork({ ...staleReport, generatedAt: undefined }, { notBefore: "2026-12-22T13:00:00Z" });
+  assert.equal(missingTs.ok, false);
+
+  const badCutoff = countCrawlWork(staleReport, { notBefore: "" });
+  assert.equal(badCutoff.ok, false);
+
+  const fresh = countCrawlWork({ ...staleReport, generatedAt: "2026-12-22T13:05:00Z" }, { notBefore: "2026-12-22T13:00:00Z" });
+  assert.equal(fresh.ok, true);
+  assert.equal(called, 0);
+});
+
 test("crawl: >= 1 page and >= 1 control checked sends one GET ping", async () => {
   const calls = [];
   const fetchImpl = async (url, opts) => { calls.push({ url, opts }); return { status: 200 }; };
@@ -165,7 +190,8 @@ test("workflows wire the Healthchecks ping on default-branch success()", () => {
 
   const crawl = wf("estate-interaction-crawl.yml");
   assert.match(crawl, /secrets\.HEALTHCHECKS_CRAWL_URL/);
-  assert.match(crawl, /node scripts\/healthcheck-ping\.mjs --mode crawl --report docs\/estate-health\.json/);
+  assert.match(crawl, /started_at=\$\(date -u \+%Y-%m-%dT%H:%M:%SZ\)/);
+  assert.match(crawl, /node scripts\/healthcheck-ping\.mjs --mode crawl --report docs\/estate-health\.json --not-before "\$\{\{ steps\.crawl\.outputs\.started_at \}\}"/);
   assert.match(crawl, /if: \$\{\{ success\(\) && github\.ref == format\('refs\/heads\/\{0\}', github\.event\.repository\.default_branch \|\| 'main'\) \}\}/);
   assert.ok(
     crawl.indexOf("scripts/healthcheck-ping.mjs") < crawl.indexOf("Alarm - the crawl did not run"),

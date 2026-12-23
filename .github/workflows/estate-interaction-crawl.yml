@@ -86,7 +86,9 @@ jobs:
 
       - name: Crawl the estate → docs/estate-health.json
         id: crawl
-        run: node scripts/estate-crawl.mjs || echo "estate_red=1" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          node scripts/estate-crawl.mjs || echo "estate_red=1" >> "$GITHUB_OUTPUT"
 
       - name: Mail-health check (non-destructive) → board
         if: always()
@@ -351,7 +353,7 @@ jobs:
         if: ${{ success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch || 'main') }}
         env:
           HEALTHCHECKS_PING_URL: ${{ secrets.HEALTHCHECKS_CRAWL_URL }}
-        run: node scripts/healthcheck-ping.mjs --mode crawl --report docs/estate-health.json
+        run: node scripts/healthcheck-ping.mjs --mode crawl --report docs/estate-health.json --not-before "${{ steps.crawl.outputs.started_at }}"
 
       # THE ALARM FOR A CRAWL THAT DIED. Everything above tells the founders what the crawl FOUND.
       # Nothing told them when it never ran: from 2026-10-30 to 2026-11-21 the install step
