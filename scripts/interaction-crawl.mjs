@@ -64,9 +64,19 @@ if (!BASE) {
   process.exit(2);
 }
 const ORIGIN = new URL(BASE).origin;
+const BASE_PATH = (() => {
+  const p = new URL(BASE).pathname;
+  return p.endsWith('/') ? p : p.slice(0, p.lastIndexOf('/') + 1);
+})();
 
 // ---- helpers ----------------------------------------------------------------
 const sameOrigin = (u) => { try { return new URL(u, ORIGIN).origin === ORIGIN; } catch { return false; } };
+const inBaseScope = (u) => {
+  try {
+    const x = new URL(u, ORIGIN);
+    return x.origin === ORIGIN && x.pathname.startsWith(BASE_PATH);
+  } catch { return false; }
+};
 // ALLOW-LIST the extensions a browser renders as a page, rather than deny-listing the ones
 // it does not. The deny-list was the wrong shape: it named png/pdf/zip and missed .rego,
 // .xlsx and .pptx, so those downloads were queued as PAGES. page.goto() on a download
@@ -329,11 +339,13 @@ async function main() {
       const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       status = resp ? resp.status() : null;
       await page.waitForTimeout(1200); // let deferred scripts wire handlers
-      if (!sameOrigin(page.url())) {
-        loadError = `redirected to another origin: ${page.url()}`;
-      } else {
-        const retired = looksRetiredHtml(await page.content());
-        if (retired) loadError = `retired stub: ${retired}`;
+      if (inBaseScope(url)) {
+        if (!sameOrigin(page.url())) {
+          loadError = `redirected to another origin: ${page.url()}`;
+        } else {
+          const retired = looksRetiredHtml(await page.content());
+          if (retired) loadError = `retired stub: ${retired}`;
+        }
       }
     } catch (err) { loadError = String(err).slice(0, 200); }
     let collected = { delegation: false, elements: [] };
