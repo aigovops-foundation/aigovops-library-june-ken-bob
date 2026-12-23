@@ -63,7 +63,7 @@ for (const s of registry.sites) {
     continue;
   }
   const rep = JSON.parse(readFileSync(tmp, 'utf8'));
-  const red = !rep.summary.healthy && (s.failOnDead || rep.summary.broken > 0 || rep.summary.consoleErrorPages > 0);
+  const red = !rep.summary.healthy && (s.failOnDead || rep.summary.broken > 0 || rep.summary.consoleErrorPages > 0 || (rep.summary.loadErrorPages || 0) > 0);
   if (red && res.status !== 0) anyFail = true;
   sites.push({
     name: s.name, base: s.base, gated: false,
@@ -85,6 +85,7 @@ const estate = {
   dead: reporting.reduce((n, s) => n + (s.summary?.dead || 0), 0),
   broken: reporting.reduce((n, s) => n + (s.summary?.broken || 0), 0),
   consoleErrorPages: reporting.reduce((n, s) => n + (s.summary?.consoleErrorPages || 0), 0),
+  loadErrorPages: reporting.reduce((n, s) => n + (s.summary?.loadErrorPages || 0), 0),
 };
 // the uptime score: % of crawled pages that are fully green (100 = every button works)
 { const t = estate.greenPages + estate.redPages; estate.score = t ? Math.round((100 * estate.greenPages) / t) : null; }

@@ -100,3 +100,30 @@ test("green stays a plain list — no card, no fix block", () => {
   const green = html.split("<h2>What is green</h2>")[1];
   assert.doesNotMatch(green, /<div class="fix">/);
 });
+
+test("retired-stub or off-origin redirect loadError produces a red verdict, never all green", () => {
+  const dir = mkdtempSync(join(tmpdir(), "exec-digest-loaderr-"));
+  const inPath = join(dir, "board.json");
+  const htmlPath = join(dir, "out.html");
+  const mdPath = join(dir, "out.md");
+  const board = {
+    generatedAt: "2026-12-23T00:00:00Z",
+    estate: { score: 0, greenPages: 0, redPages: 1 },
+    sites: [{
+      name: "Moved Property",
+      summary: { greenPages: 0, redPages: 1, dead: 0, broken: 0, loadErrorPages: 1, healthy: false },
+      dead: [],
+      broken: [],
+      pageHealth: [{ path: "/", status: "red", loadError: 'retired stub: title says "the library has moved"' }],
+    }],
+  };
+  writeFileSync(inPath, JSON.stringify(board));
+  execFileSync("node", [SCRIPT, "--in", inPath, "--html", htmlPath,
+    "--markdown", mdPath, "--pdf", join(dir, "out.pdf")],
+    { cwd: ROOT, stdio: "ignore" });
+  const html = readFileSync(htmlPath, "utf8");
+  const md = readFileSync(mdPath, "utf8");
+  assert.equal(bySeverity(html, "red").length, 1, "expected 1 red card for loadError");
+  assert.match(md, /🔴 Estate health — 1 to fix/);
+  assert.doesNotMatch(md, /all green/);
+});
