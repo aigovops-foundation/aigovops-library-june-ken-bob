@@ -84,6 +84,12 @@ export async function sendHeartbeat({
       signal: ctl.signal,
       headers: { "User-Agent": userAgent },
     });
+    if (res?.body && typeof res.body.cancel === "function") {
+      await Promise.race([
+        res.body.cancel().catch(() => {}),
+        new Promise((resolve) => ctl.signal.addEventListener("abort", resolve, { once: true })),
+      ]);
+    }
     return { sent: true, skipped: false, status: res.status, reason: work.reason };
   } catch (err) {
     return {

@@ -138,6 +138,28 @@ test("unset ping URL skips cleanly without calling fetch", async () => {
   assert.equal(called, 0);
 });
 
+test("response body is cancelled before returning and stalled cancel respects timeout", async () => {
+  let cancelled = 0;
+  const work = countUptimeWork({ results: [{ name: "x", attempts: [{ status: 200 }] }] });
+  const res1 = await sendHeartbeat({
+    url: "https://hc-ping.test/secret-uuid",
+    work,
+    fetchImpl: async () => ({ status: 200, body: { cancel: async () => { cancelled += 1; } } }),
+  });
+  assert.equal(res1.sent, true);
+  assert.equal(cancelled, 1);
+
+  const started = Date.now();
+  const res2 = await sendHeartbeat({
+    url: "https://hc-ping.test/secret-uuid",
+    work,
+    timeoutMs: 30,
+    fetchImpl: async () => ({ status: 200, body: { cancel: () => new Promise(() => {}) } }),
+  });
+  assert.equal(res2.sent, true);
+  assert.ok(Date.now() - started < 1000, "does not hang on stalled body cancel");
+});
+
 test("network failure does not throw and does not leak the ping URL", async () => {
   const secretUrl = "https://hc-ping.test/do-not-leak-this-token";
   const fetchImpl = async () => { throw new TypeError(`fetch failed for ${secretUrl}`); };
