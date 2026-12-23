@@ -157,15 +157,17 @@ for (const origin of origins) {
   }
 
   // Real page load errors (e.g. retired stub or off-origin redirect) are red, not green.
-  const pageLoadErrors = realLoadErrors(s);
-  if (pageLoadErrors.length) {
+  // Emit one issue per failing page so --fingerprint (which hashes title|where) changes
+  // whenever a different page fails or recovers on the same property.
+  for (const p of realLoadErrors(s)) {
+    const target = p.path || p.url;
     issues.push({
-      severity: 'red', where, count: pageLoadErrors.length,
-      title: `${pageLoadErrors.length} page${pageLoadErrors.length > 1 ? 's' : ''} failed to load cleanly (retired stub or off-origin redirect)`,
-      plain: pageLoadErrors.slice(0, 3).map(p => `${p.path || p.url}: ${p.loadError}`).join('; '),
+      severity: 'red', where, count: 1,
+      title: `Page ${target} failed to load cleanly (${p.loadError})`,
+      plain: `${target} did not serve live content on its own origin: ${p.loadError}.`,
       fix: 'Update the estate URL or fix the redirect so the declared property serves live content on its own origin.',
       canFix: false,
-      pages: pageLoadErrors.slice(0, 3).map(p => p.url || p.path),
+      pages: [p.url || p.path],
     });
   }
 }
