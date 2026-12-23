@@ -120,6 +120,12 @@ jobs:
           { echo "## Estate uptime — ${{ steps.probe.outputs.down == '0' && 'back to all green' || format('{0} service(s) down', steps.probe.outputs.down) }}"; echo; cat flips.md; echo; echo; cat table.md; } > mail.md
           node scripts/send-mail.mjs --subject "${{ steps.probe.outputs.down == '0' && '🟢 Estate uptime — all services back up' || format('🔴 Estate uptime — {0} service(s) down', steps.probe.outputs.down) }}" --body mail.md
 
+      - name: Ping Healthchecks (only after real work on default branch)
+        if: ${{ success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch || 'main') }}
+        env:
+          HEALTHCHECKS_PING_URL: ${{ secrets.HEALTHCHECKS_UPTIME_URL }}
+        run: node scripts/healthcheck-ping.mjs --mode uptime --report result.json
+
       # Red only on a NEW outage (the script's exit code with --prev). GitHub's own "workflow
       # failed" mail is then the third copy of the same one message — once per incident.
       - name: Red only when a service has just gone down
