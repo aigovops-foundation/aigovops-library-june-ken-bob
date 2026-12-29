@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:11:41.826Z",
+  "generatedAt": "2026-12-29T13:11:15.040Z",
   "estate": {
     "properties": 8,
     "reporting": 7,
@@ -19,7 +19,7 @@
       "base": "https://www.aigovops-foundation.com",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-28T13:04:08.418Z",
+      "ranAt": "2026-12-29T13:03:45.223Z",
       "summary": {
         "pages": 80,
         "greenPages": 80,
@@ -27,7 +27,7 @@
         "ok": 1772,
         "dead": 0,
         "broken": 0,
-        "external": 459,
+        "external": 460,
         "delegated": 7,
         "consoleErrorPages": 0,
         "loadErrorPages": 0,
@@ -692,15 +692,15 @@
       "base": "https://community.aigovops-foundation.com/library/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-28T13:05:52.453Z",
+      "ranAt": "2026-12-29T13:05:28.467Z",
       "summary": {
         "pages": 70,
         "greenPages": 70,
         "redPages": 0,
-        "ok": 1295,
+        "ok": 1296,
         "dead": 0,
         "broken": 0,
-        "external": 948,
+        "external": 950,
         "delegated": 5,
         "consoleErrorPages": 0,
         "loadErrorPages": 0,
@@ -1277,7 +1277,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-beacon/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-28T13:07:45.649Z",
+      "ranAt": "2026-12-29T13:07:22.613Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -1926,7 +1926,7 @@
       "base": "https://aigovops-foundation.github.io/umbrella-govops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-28T13:09:34.743Z",
+      "ranAt": "2026-12-29T13:09:12.312Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -2575,7 +2575,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-lantern/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-28T13:09:51.016Z",
+      "ranAt": "2026-12-29T13:09:28.424Z",
       "summary": {
         "pages": 11,
         "greenPages": 11,
@@ -2688,7 +2688,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops-ncw-ai-camp/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-28T13:11:38.083Z",
+      "ranAt": "2026-12-29T13:11:11.627Z",
       "summary": {
         "pages": 78,
         "greenPages": 78,
@@ -3337,7 +3337,7 @@
       "base": "https://aigovops-foundation.github.io/aigovops/",
       "gated": false,
       "status": "green",
-      "ranAt": "2026-12-28T13:11:41.814Z",
+      "ranAt": "2026-12-29T13:11:15.029Z",
       "summary": {
         "pages": 2,
         "greenPages": 2,
@@ -3378,6 +3378,6 @@
     "provider": "graph",
     "status": "ok",
     "detail": "app authenticates; sends as bob.rapp@aigovops.community",
-    "checkedAt": "2026-12-28T13:11:42.053Z"
+    "checkedAt": "2026-12-29T13:11:15.246Z"
   }
 }
